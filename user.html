@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Nano Tour</title>
+<meta name="claude:search" content="Mobile tournament app for Free Fire matches. Players browse categories, join matches with entry fee from wallet, see results and manage profile balance.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1976D2;--pd:#0D47A1;--o:#ff9800;--g:#2e9d4f;--r:#e53935;--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mu:#6b7686;--bd:#e3e8ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1520;--card:#18212f;--tx:#eef2f8;--mu:#9aa6b8;--bd:#273246}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 0;min-height:100%}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:88px;background:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--pd);color:#fff;position:sticky;top:env(safe-area-inset-top,0);z-index:5}
+.top b{font-size:18px;letter-spacing:.2px}
+.bal{background:rgba(255,255,255,.16);border-radius:20px;padding:5px 12px;font-weight:600;font-size:14px}
+.view{display:none;padding:14px 16px}.view.on{display:block}
+.slider{overflow:hidden;border-radius:14px;margin-bottom:12px;background:linear-gradient(120deg,var(--p),var(--o))}
+.track{display:flex;transition:transform .5s}
+.slide{min-width:100%;height:150px;display:flex;flex-direction:column;justify-content:center;padding:0 22px;color:#fff;background-size:cover;background-position:center}
+.slide h2{font-size:22px;line-height:1.25}.slide p{opacity:.92;font-size:14px}
+.notice{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;margin-bottom:16px;font-size:13px;font-weight:600;overflow:hidden}
+.notice i{color:var(--o)}.notice span{white-space:nowrap;animation:mq 16s linear infinite;display:inline-block}
+@keyframes mq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.notice span{animation:none}.track{transition:none}}
+h3.sec{font-size:15px;margin:2px 0 10px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--bd);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.cat .im{height:96px;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px}
+.cat .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat .in{padding:9px 11px}.cat b{display:block;font-size:14px}.cat small{color:var(--mu)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 14px inherit;font-family:inherit}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.m{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:12px}
+.m h4{font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#e8f1fc;color:var(--pd);font-weight:600;white-space:nowrap}
+.tag.live{background:#fde8e8;color:var(--r)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;text-align:center}
+.row div{background:var(--bg);border-radius:10px;padding:7px 2px}.row small{display:block;color:var(--mu);font-size:11px}.row b{font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin-bottom:5px}.bar i{display:block;height:100%;background:var(--g)}
+.when{font-size:12px;color:var(--mu);margin-bottom:10px}
+.btns{display:flex;gap:8px}
+.btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--p);background:none;color:var(--p);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.btn.fill{background:var(--o);border-color:var(--o);color:#fff}.btn:disabled{background:var(--g);border-color:var(--g);color:#fff}
+.wallet{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.wallet small{opacity:.85}.wallet h2{font-size:30px;margin:2px 0 12px}
+.wallet .btns .btn{border-color:#fff;color:#fff}.wallet .btns .btn.fill{background:#fff;color:var(--pd)}
+.list a{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--bd);font-size:15px}
+.res{display:flex;justify-content:space-between;align-items:center}
+.res .w{color:var(--g);font-weight:700}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0)}
+.tabbar button{flex:1;padding:9px 0 8px;border:0;background:none;color:var(--mu);font:500 12px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tabbar i{font-size:19px}.tabbar .on{color:var(--p);font-weight:700}
+.credit{text-align:center;font-size:11px;color:var(--mu);padding:10px}.credit b{color:var(--o)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0))}
+.sheet h3{margin-bottom:6px}.sheet p{color:var(--mu);margin-bottom:14px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:30}
+button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><b><i class="fas fa-gamepad"></i> Team Nano Tour</b><span class="bal">৳ <span id="bal">0</span></span></div>
+
+  <section class="view on" id="home">
+    <div class="slider"><div class="track" id="track">
+      <div class="slide" style="background-image:url('assets/img/sliders/1782029622_0fec06e3.jpg')"><h2>Free Fire Tournament</h2><p>Match join koro, prize jitho</p></div>
+      <div class="slide"><h2>Daily Matches</h2><p>Prottidin notun match ar boro prize</p></div>
+    </div></div>
+    <div class="notice"><i class="fas fa-bullhorn"></i><span>Welcome to Team Nano Tour! Room ID ar password match shuru'r aage deya hobe.</span></div>
+    <h3 class="sec">Free Fire &amp; Others</h3>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="view" id="matches">
+    <div class="tabs"><button class="on" data-f="Upcoming">Upcoming</button><button data-f="Live">Live</button></div>
+    <div id="mlist"></div>
+  </section>
+
+  <section class="view" id="results">
+    <h3 class="sec">Recent results</h3><div id="rlist"></div>
+  </section>
+
+  <section class="view" id="profile">
+    <div class="wallet"><small>Wallet balance</small><h2>৳ <span id="bal2">0</span></h2>
+      <div class="btns"><button class="btn fill" id="addBtn">Add money</button><button class="btn" id="wdBtn">Withdraw</button></div></div>
+    <div class="list">
+      <a href="#"><span><i class="fas fa-user"></i> Edit profile</span><i class="fas fa-chevron-right"></i></a>
+      <a href="#"><span><i class="fas fa-receipt"></i> Transactions</span><i class="fas fa-chevron-right"></i></a>
+      <a href="#"><span><i class="fas fa-ranking-star"></i> Leaderboard</span><i class="fas fa-chevron-right"></i></a>
+      <a href="#"><span><i class="fas fa-user-plus"></i> Refer &amp; earn</span><i class="fas fa-chevron-right"></i></a>
+      <a href="admin.html"><span><i class="fas fa-shield-halved"></i> Admin panel</span><i class="fas fa-chevron-right"></i></a>
+    </div>
+  </section>
+  <div class="credit">Developed by <b>Team Nano</b></div>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button class="on" data-v="home"><i class="fas fa-house"></i>Home</button>
+  <button data-v="matches"><i class="fas fa-trophy"></i>Matches</button>
+  <button data-v="results"><i class="fas fa-medal"></i>Result</button>
+  <button data-v="profile"><i class="fas fa-user"></i>Profile</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet">
+  <h3 id="mt"></h3><p id="mp"></p>
+  <div class="btns"><button class="btn" id="mc">Cancel</button><button class="btn fill" id="mo">Join now</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let balance=200, filter='Upcoming', joined=new Set(), pending=null;
+const cats=[['Free Fire BR','#e65100','#ff9800','fa-fire',12,'assets/img/categories/1782029502_1263ad40.png'],['Clash Squad','#0D47A1','#42a5f5','fa-people-group',8,'assets/img/categories/1782029540_c5a4c35f.png'],['Lone Wolf','#4a148c','#ab47bc','fa-user-ninja',5,'assets/img/categories/1782029561_096f2c58.png'],['Others','#1b5e20','#66bb6a','fa-dice',3,'']];
+const matches=[
+ {id:1,t:'Free Fire BR Solo',st:'Upcoming',fee:20,prize:500,per:5,cap:48,f:31,when:'Aj, 8:00 PM'},
+ {id:2,t:'Clash Squad 4v4',st:'Upcoming',fee:30,prize:800,per:8,cap:16,f:12,when:'Aj, 9:30 PM'},
+ {id:3,t:'Free Fire BR Duo',st:'Upcoming',fee:40,prize:1000,per:10,cap:24,f:9,when:'Kal, 7:00 PM'},
+ {id:4,t:'Lone Wolf 1v1',st:'Live',fee:10,prize:150,per:3,cap:12,f:12,when:'Ekhon cholche'}];
+const results=[['Free Fire BR Solo','Rakib_FF',500],['Clash Squad 4v4','Team Dhaka',800],['Lone Wolf 1v1','Sabbir99',150]];
+
+$('#cats').innerHTML=cats.map(c=>`<button class="cat" data-go="matches"><div class="im" style="--c1:${c[1]};--c2:${c[2]}"><i class="fas ${c[3]}"></i><img src="${c[5]}" alt="" onerror="this.remove()"></div><div class="in"><b>${c[0]}</b><small>${c[4]} matches found</small></div></button>`).join('');
+$('#rlist').innerHTML=results.map(r=>`<div class="m res"><div><h4>${r[0]}</h4><div class="when">Winner: ${r[1]}</div></div><div class="w">৳ ${r[2]}</div></div>`).join('');
+
+function renderMatches(){
+  $('#mlist').innerHTML=matches.filter(m=>m.st===filter).map(m=>{
+    const j=joined.has(m.id), full=m.f>=m.cap;
+    return `<div class="m"><h4>${m.t}<span class="tag ${m.st==='Live'?'live':''}">${m.st}</span></h4>
+    <div class="row"><div><small>Entry fee</small><b>৳ ${m.fee}</b></div><div><small>Prize pool</small><b>৳ ${m.prize}</b></div><div><small>Per kill</small><b>৳ ${m.per}</b></div></div>
+    <div class="bar"><i style="width:${m.f/m.cap*100}%"></i></div><div class="when">${m.f}/${m.cap} joined · ${m.when}</div>
+    <div class="btns"><button class="btn" data-room="${m.id}">Room details</button>
+    <button class="btn fill" data-join="${m.id}" ${j||full?'disabled':''}>${j?'Joined':full?'Full':'Join'}</button></div></div>`}).join('')||'<p class="when">Ekhon kono match nei.</p>';
+}
+function sync(){$('#bal').textContent=$('#bal2').textContent=balance;renderMatches()}
+function show(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id===v));$$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function ask(title,text,ok){$('#mt').textContent=title;$('#mp').textContent=text;pending=ok;$('#modal').classList.add('on')}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.v)show(t.dataset.v);
+  if(t.dataset.go)show(t.dataset.go);
+  if(t.dataset.f){filter=t.dataset.f;$$('.tabs button').forEach(b=>b.classList.toggle('on',b===t));renderMatches()}
+  if(t.dataset.room){const m=matches.find(x=>x.id==t.dataset.room);joined.has(m.id)?ask('Room details','Room ID: 48291037 · Password: nano77',()=>{}):toast('Room dekhte hole age match join koro')}
+  if(t.dataset.join){const m=matches.find(x=>x.id==t.dataset.join);
+    ask('Join '+m.t,'Entry fee ৳ '+m.fee+' wallet theke katbe.',()=>{if(balance<m.fee){toast('Balance kom. Age taka add koro');return}balance-=m.fee;m.f++;joined.add(m.id);sync();toast('Match join hoyeche')})}
+  if(t.id==='addBtn')ask('Add money','bKash / Nagad / Rocket diye ৳ 100 add korbe?',()=>{balance+=100;sync();toast('৳ 100 add hoyeche')});
+  if(t.id==='wdBtn')ask('Withdraw','Withdraw request admin approve korle taka pathano hobe.',()=>toast('Withdraw request pathano hoyeche'));
+  if(t.id==='mc')$('#modal').classList.remove('on');
+  if(t.id==='mo'){$('#modal').classList.remove('on');pending&&pending();pending=null}
+});
+let i=0;setInterval(()=>{i=(i+1)%2;$('#track').style.transform=`translateX(-${i*100}%)`},3500);
+sync();
+</script>
+</body>
+</html>
