@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHELO ESPORTS BD - Play & Earn</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+        /* ================= CSS STYLES ================= */
+        :root {
+            --primary: #FF5500;
+            --primary-dark: #d64000;
+            --bg-color: #f8f9fa;
+            --text-dark: #222;
+            --text-light: #666;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #ddd;
+            --input-bg: #fff;
+            --sidebar-width: 280px;
+        }
+
+        body.dark-theme {
+            --bg-color: #121212;
+            --white: #1e1e1e;
+            --card-bg: #1e1e1e;
+            --text-dark: #e0e0e0;
+            --text-light: #a0a0a0;
+            --border-color: #333;
+            --input-bg: #2d2d2d;
+        }
+
+        body,
+        .match-card,
+        .game-card,
+        .panel,
+        .modal-content,
+        .auth-page,
+        .sidebar,
+        .sidebar-header,
+        .tab-btn {
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--white);
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 22px;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn {
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-dark);
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        body.dark-theme .theme-btn {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-login-nav {
+            background: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            padding: 6px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-reg-nav {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .user-nav {
+            display: none;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .balance-pill {
+            background: #fff0f0;
+            border: 1px solid #ffcccc;
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .icon-btn {
+            font-size: 22px;
+            color: #333;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* --- AUTH PAGES (FULL SCREEN) --- */
+        .auth-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-page.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .auth-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .auth-sub {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- SIDEBAR MENU --- */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 998;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(2px);
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: var(--sidebar-width);
+            height: 100%;
+            background: white;
+            z-index: 999;
+            transition: right 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .notif-sidebar {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: var(--sidebar-width);
+            height: 100%;
+            background: white;
+            z-index: 999;
+            transition: right 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notif-sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            position: relative;
+        }
+
+        .sidebar-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .sidebar-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #eee;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            padding: 2px;
+        }
+
+        .user-info {
+            text-align: center;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 15px 0;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .sidebar-menu li {
+            padding: 14px 25px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.2s;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-menu li:hover {
+            background: #fff5f5;
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .sidebar-menu li i {
+            width: 25px;
+            text-align: center;
+            font-size: 18px;
+            color: #888;
+        }
+
+        .sidebar-menu li:hover i {
+            color: var(--primary);
+        }
+
+        .notif-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .notif-icon {
+            width: 35px;
+            height: 35px;
+            background: #fff0f0;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notif-content h5 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .notif-content p {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* --- MAIN SECTIONS --- */
+        .app-section {
+            display: none;
+            padding: 15px;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HERO & SLIDER */
+        .hero-banner {
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-box {
+            background: #222;
+            color: white;
+            padding: 8px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 18px;
+            margin: 15px 0;
+            color: var(--text-dark);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+
+        /* --- GRID SYSTEM --- */
+        /* Default: Mobile 1 column */
+        .category-list,
+        #matches-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Tablet: 2 Columns */
+        @media (min-width: 768px) {
+
+            .category-list,
+            #matches-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* PC/Desktop Configuration */
+        @media (min-width: 1200px) {
+
+            /* Matches: 4 Columns */
+            #matches-container {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            /* Categories: 2 Columns */
+            .category-list {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .game-card {
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            transition: transform 0.2s;
+            background-color: #000;
+        }
+
+        .game-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+            z-index: 1;
+            transition: opacity 0.3s;
+        }
+
+        .game-card:hover .game-card-bg {
+            opacity: 0.4;
+        }
+
+        .game-card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .game-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .game-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .game-title {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .match-count {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .match-count::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #00ff00;
+            border-radius: 50%;
+        }
+
+        /* --- MATCH VIEW --- */
+        .how-to-join-btn {
+            background: #f1f1f1;
+            color: #333;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+
+        .tab-container {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            background: var(--card-bg);
+            color: var(--text-light);
+        }
+
+        .tab-btn.active {
+            background: #fff0f0;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .match-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .m-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .m-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .m-title-box {
+            flex: 1;
+        }
+
+        .m-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .m-time {
+            font-size: 10px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .m-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .m-stat-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: #777;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 11px;
+            font-weight: 800;
+            color: #000;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .m-status-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .btn-join-outline {
+            border: 1px solid var(--primary);
+            color: white;
+            background: var(--primary);
+            padding: 8px 0;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 48%;
+            text-align: center;
+        }
+
+        .btn-join-outline:hover {
+            opacity: 0.9;
+        }
+
+        .btn-view-participants {
+            border: 1px solid #333;
+            color: #333;
+            background: transparent;
+            padding: 8px 0;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 48%;
+            text-align: center;
+        }
+
+        .btn-view-participants:hover {
+            background: #eee;
+        }
+
+        .btn-view-result {
+            border: 1px solid #ccc;
+            color: #333;
+            background: #f9f9f9;
+            padding: 4px 20px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            min-width: 80px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .btn-view-result:hover {
+            background: #eee;
+        }
+
+        
+.empty{color:var(--text-light);font-size:13px;padding:10px 0}
+body.dark-theme .m-title,body.dark-theme .stat-value{color:#eee}
+
+.card{background:var(--card-bg);color:var(--text-dark);border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;font-size:13px}
+.inp{width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--border-color);border-radius:8px;background:var(--input-bg);color:var(--text-dark);font-size:14px}
+.btn{background:var(--primary);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:13px}
+.btn.alt{background:#555}.btn:disabled{background:#999;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nav{position:fixed;bottom:0;left:0;width:100%;display:flex;background:var(--card-bg);border-top:1px solid var(--border-color);z-index:100}
+.nav button{flex:1;background:none;border:0;padding:10px 0;color:var(--text-light);font-size:11px;cursor:pointer}
+.nav button i{display:block;font-size:18px}.nav button.active{color:var(--primary)}
+.auth-page{background:var(--bg-color)}
+body.dark-theme .m-title,body.dark-theme .stat-value{color:#eee}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.hidden{display:none!important}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD54A%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23FF6A00%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23D10F2F%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cg%20fill%3D%22url%28%23f%29%22%3E%3Cpath%20d%3D%22M118%20150%2014%2098l66%208-52-44%2092%2036zM122%20196%2036%20176l54-6-58-30%2088%2014zM394%20150l104-52-66%208%2052-44-92%2036zM390%20196l86-20-54-6%2058-30-88%2014z%22/%3E%0A%3Cpath%20d%3D%22M256%206c10%2040%2058%2052%2050%20100%2018-8%2024-22%2024-38%2034%2030%2040%2062%2030%2084H152c-12-34%206-66%2036-86-2%2022%208%2034%2022%2040-8-44%2034-62%2046-100z%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M112%20128h288v190c0%2076-70%20134-144%20176-74-42-144-100-144-176z%22%20fill%3D%22%2310121A%22%20stroke%3D%22url%28%23f%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22miter%22/%3E%0A%3Cpath%20d%3D%22M136%20152h240v164c0%2060-52%20108-120%20150-68-42-120-90-120-150z%22%20fill%3D%22none%22%20stroke%3D%22%23FFD54A%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%224%22/%3E%0A%3Cg%20transform%3D%22translate%2814%200%29%20skewX%28-6%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M165%20200h42v68l52-68h50l-62%2078%2066%20100h-50l-42-68-14%2017v51h-42z%22/%3E%0A%3Cpath%20fill%3D%22url%28%23f%29%22%20d%3D%22M312%20200h90l-10%2036h-48v36h44l-8%2034h-36v38h50v34h-92v-60z%22/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.logo-text,.auth-title,.section-title,.m-title,.game-title,.brand,.page-title,.stat-info h3{font-family:'Rajdhani','Hind Siliguri',sans-serif!important;letter-spacing:.5px}
+.brand-name{font-style:italic;text-transform:uppercase;background:linear-gradient(90deg,#fff,#FFD54A 55%,#FF6A00);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+
+body,body.dark-theme{--primary:#FF7A00;--bg-color:#0A0B10;--white:#12141D;--card-bg:#151823;--text-dark:#F3F4F8;--text-light:#9AA0B4;--border-color:#262A3A;--input-bg:#0F111A;
+ background:radial-gradient(900px 420px at 50% -80px,rgba(255,106,0,.20),transparent) fixed,#0A0B10;color:#F3F4F8}
+header{background:rgba(12,13,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,122,0,.35)}
+.logo-text{font-size:21px}.theme-btn{display:none}
+.balance-pill{background:linear-gradient(135deg,#FF8A00,#E0142F);border:0;color:#fff;box-shadow:0 4px 16px rgba(255,90,0,.4)}
+.auth-page{background:radial-gradient(600px 400px at 50% 10%,rgba(255,106,0,.25),transparent),#0A0B10}
+.auth-title{font-size:32px}
+.inp{padding:14px;border-radius:12px}.inp:focus{outline:0;border-color:#FF7A00;box-shadow:0 0 0 3px rgba(255,122,0,.2)}
+.btn,.btn-join-outline{background:linear-gradient(135deg,#FF8A00,#E0142F);border:0;border-radius:10px;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 6px 18px rgba(255,80,0,.3)}
+.btn.alt{background:#232737;box-shadow:none}.btn:disabled{background:#2A2E3D;color:#8A90A5;box-shadow:none}.btn:active{transform:scale(.97)}
+a{color:#FFB04A}
+.card,.match-card{background:linear-gradient(160deg,#181B28,#12141D);border:1px solid #272B3C;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.match-card{border-top:3px solid #FF7A00}
+.m-title{font-size:19px;color:#fff!important}.stat-value{font-size:16px;color:#FFD54A!important}.stat-label,.m-status-row{color:#9AA0B4}
+.m-stat-box{background:#0F111A;border-radius:10px;padding:8px 4px}
+.progress-bar{background:#262A3A}.progress-fill{background:linear-gradient(90deg,#FFD54A,#FF4D00)}
+.section-title{font-size:21px;text-transform:uppercase;border-left-color:#FF7A00}
+.game-card{height:140px;border-radius:16px;border:1px solid rgba(255,122,0,.35);background:linear-gradient(120deg,#2A1206,#151823 60%,#2A0710)}
+.game-title{font-size:26px;font-style:italic}
+.alert-box{background:linear-gradient(90deg,rgba(255,122,0,.22),rgba(224,20,47,.14));border:1px solid rgba(255,122,0,.4);border-radius:12px;margin-bottom:14px;padding:12px}
+.how-to-join-btn{background:#171A26;color:#fff;border-color:#2B3042;border-radius:12px}
+.hero-banner,.slider-container{border-radius:16px}
+.nav{background:rgba(15,17,26,.96);backdrop-filter:blur(12px);border-top:1px solid #272B3C}
+.nav button.active{color:#FF8A00;text-shadow:0 0 12px rgba(255,138,0,.7);box-shadow:inset 0 3px 0 #FF8A00}
+</style>
+<style>
+.app-section{max-width:1200px;margin:0 auto}
+.hero{display:flex;align-items:center;gap:14px;padding:20px;border-radius:22px;margin-bottom:14px;border:1px solid rgba(255,160,40,.45);
+ background:linear-gradient(125deg,#3A1605,#171925 55%,#3A0712);box-shadow:0 14px 34px rgba(255,80,0,.22)}
+.hero img{width:92px;height:92px;filter:drop-shadow(0 0 14px rgba(255,120,0,.65))}
+.hero h2{font-size:28px;line-height:1.1;overflow-wrap:anywhere}.hero small,.hero p{color:#FFB04A;font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.quick button{background:linear-gradient(160deg,#1C2030,#12141D);border:1px solid #2B3042;border-radius:16px;color:#F3F4F8;padding:12px 2px;font-size:10px;font-weight:600;cursor:pointer}
+.quick i{display:block;font-size:20px;margin-bottom:6px;color:#FF8A00}
+.section-title{border:0;padding:0;display:flex;align-items:center;gap:10px}.section-title i{color:#FF7A00}
+.section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,#FF7A00,transparent)}
+.m-banner{position:relative;height:96px;margin:-15px -15px 12px;border-radius:14px 14px 0 0;display:flex;justify-content:center;align-items:center;
+ background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.035) 18px 36px),linear-gradient(120deg,#4A1B05,#1A1C29 50%,#4A0816)}
+.m-banner img{height:82px;filter:drop-shadow(0 0 12px rgba(255,120,0,.6))}
+.chip{position:absolute;top:10px;right:10px;background:#3A3F52;color:#fff;border-radius:20px;padding:3px 11px;font-size:10px;font-weight:700;text-transform:uppercase}
+.chip.live{background:#0FA958}
+.vault{position:relative;overflow:hidden;padding:22px;border-radius:22px;color:#fff;background:linear-gradient(130deg,#FF9A00,#F0470F 50%,#B90E35);box-shadow:0 16px 34px rgba(255,70,0,.35);margin-bottom:12px}
+.vault h1{font-size:44px;margin:4px 0}.vault small{text-transform:uppercase;letter-spacing:2px;font-size:11px}
+.vault img{position:absolute;right:-12px;top:6px;width:140px;opacity:.35}
+.who{text-align:center;padding:22px;border-radius:22px;background:radial-gradient(300px 160px at 50% 0,rgba(255,122,0,.3),transparent),#151823;border:1px solid #272B3C;margin-bottom:12px}
+.who img{width:104px;height:104px}.who p{color:#9AA0B4;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:#151823;border:1px solid #272B3C;border-radius:16px;padding:14px 4px;text-align:center}
+.stats b{display:block;color:#FFD54A;font-size:20px}.stats span{color:#9AA0B4;font-size:10px;text-transform:uppercase}
+</style>
+<style>
+.auth-container{padding:28px 22px;border-radius:26px;background:linear-gradient(165deg,rgba(30,34,50,.95),rgba(16,18,27,.95));border:1px solid rgba(255,140,30,.35);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(255,90,0,.18)}
+.auth-container img{filter:drop-shadow(0 0 18px rgba(255,120,0,.6))}
+.auth-container .btn{padding:14px;font-size:15px}
+</style>
+<style>.rq{background:linear-gradient(160deg,#1D2132,#12141F);color:#F3F4F8;border:1px solid #2B3042;border-radius:18px;padding:16px;margin-bottom:12px}.rq-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.rq b.amt{font-size:24px;color:#FFB02E}.rq small{display:block;color:#A3A8BC;margin-top:6px;overflow-wrap:anywhere}.st{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;background:#4A3608;color:#FFC94D}.st.approved{background:#0B3D2A;color:#3FE0A0}.st.rejected{background:#47121C;color:#FF7C8C}.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;margin:12px 0;scrollbar-width:none}.slider figure{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:2/1}.slider img{width:100%;height:100%;object-fit:cover}.slider figcaption{position:absolute;inset:auto 0 0;padding:24px 14px 10px;color:#fff;font-weight:700;background:linear-gradient(transparent,#000c)}.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cat{position:relative;overflow:hidden;aspect-ratio:1;border:1px solid #FF7A0066;border-radius:20px;color:#fff;background:linear-gradient(145deg,#FF8A00,#8E0E2A);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:14px;text-align:left;cursor:pointer}.cat.c1{background:linear-gradient(145deg,#2F80ED,#14245C)}.cat.c2{background:linear-gradient(145deg,#9B51E0,#2D0F55)}.cat.c3{background:linear-gradient(145deg,#12B76A,#063B2A)}.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cat i{position:absolute;top:18px;right:18px;font-size:42px;opacity:.5}.cat b,.cat span{position:relative;text-shadow:0 2px 6px #000}.cat b{font-size:16px}.cat span{font-size:12px}.tiles{display:flex;gap:8px;margin:10px 0}.tiles button{flex:1;padding:12px 4px;border-radius:12px;border:2px solid #2B3042;background:#0E1018;color:#fff;font-weight:700}.tiles .on{border-color:#FF9A00}.tiles .bKash.on{background:#D12053;border-color:#D12053}.tiles .Nagad.on{background:#E2641E;border-color:#E2641E}.tiles .Rocket.on{background:#8C3494;border-color:#8C3494}.wide{width:100%}</style>
+<style>.pw{position:relative}.pw .inp{width:100%;padding-right:52px}.pw button{position:absolute;right:6px;top:0;bottom:0;margin:auto;height:40px;width:40px;border:0;background:none;color:#FFB02E;font-size:17px;cursor:pointer}#submit:disabled{opacity:.7}</style>
+<style>
+html{scroll-behavior:smooth}body{background-image:radial-gradient(90% 40% at 50% 0,rgba(255,110,0,.14),transparent)!important}
+button{transition:transform .12s,filter .12s}button:active{transform:scale(.96);filter:brightness(1.15)}button:disabled{opacity:.55}
+:focus-visible{outline:2px solid #FFB02E;outline-offset:2px}
+.rq,.match-card{box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.match-card{border:1px solid rgba(255,138,0,.35)!important;border-radius:22px!important;overflow:hidden}
+.section-title{letter-spacing:.3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="auth-page active" id="auth"><div class="auth-container">
+<img class="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD54A%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23FF6A00%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23D10F2F%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cg%20fill%3D%22url%28%23f%29%22%3E%3Cpath%20d%3D%22M118%20150%2014%2098l66%208-52-44%2092%2036zM122%20196%2036%20176l54-6-58-30%2088%2014zM394%20150l104-52-66%208%2052-44-92%2036zM390%20196l86-20-54-6%2058-30-88%2014z%22/%3E%0A%3Cpath%20d%3D%22M256%206c10%2040%2058%2052%2050%20100%2018-8%2024-22%2024-38%2034%2030%2040%2062%2030%2084H152c-12-34%206-66%2036-86-2%2022%208%2034%2022%2040-8-44%2034-62%2046-100z%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M112%20128h288v190c0%2076-70%20134-144%20176-74-42-144-100-144-176z%22%20fill%3D%22%2310121A%22%20stroke%3D%22url%28%23f%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22miter%22/%3E%0A%3Cpath%20d%3D%22M136%20152h240v164c0%2060-52%20108-120%20150-68-42-120-90-120-150z%22%20fill%3D%22none%22%20stroke%3D%22%23FFD54A%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%224%22/%3E%0A%3Cg%20transform%3D%22translate%2814%200%29%20skewX%28-6%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M165%20200h42v68l52-68h50l-62%2078%2066%20100h-50l-42-68-14%2017v51h-42z%22/%3E%0A%3Cpath%20fill%3D%22url%28%23f%29%22%20d%3D%22M312%20200h90l-10%2036h-48v36h44l-8%2034h-36v38h50v34h-92v-60z%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="width:150px;height:150px;vertical-align:middle"><div class="auth-title brand-name">KHELO ESPORTS BD</div><p class="auth-sub">Play &amp; Earn</p>
+<div id="reg-fields" class="hidden"><input class="inp" id="name" placeholder="Name"><input class="inp" id="phone" placeholder="Phone (01XXXXXXXXX)" inputmode="numeric"></div>
+<input class="inp" id="email" type="email" placeholder="Email"><div class="pw"><input class="inp" id="password" type="password" placeholder="Password (6+)" aria-label="Password"><button type="button" data-act="eye" aria-label="Password dekhun"><i class="fas fa-eye"></i></button></div>
+<button class="btn" style="width:100%" data-act="submit" id="submit">Login</button>
+<div class="row"><a href="#" data-act="mode" id="mode">New account</a><a href="#" data-act="reset">Forgot password?</a></div></div></div>
+<header><div class="logo"><img class="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD54A%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23FF6A00%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23D10F2F%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cg%20fill%3D%22url%28%23f%29%22%3E%3Cpath%20d%3D%22M118%20150%2014%2098l66%208-52-44%2092%2036zM122%20196%2036%20176l54-6-58-30%2088%2014zM394%20150l104-52-66%208%2052-44-92%2036zM390%20196l86-20-54-6%2058-30-88%2014z%22/%3E%0A%3Cpath%20d%3D%22M256%206c10%2040%2058%2052%2050%20100%2018-8%2024-22%2024-38%2034%2030%2040%2062%2030%2084H152c-12-34%206-66%2036-86-2%2022%208%2034%2022%2040-8-44%2034-62%2046-100z%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M112%20128h288v190c0%2076-70%20134-144%20176-74-42-144-100-144-176z%22%20fill%3D%22%2310121A%22%20stroke%3D%22url%28%23f%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22miter%22/%3E%0A%3Cpath%20d%3D%22M136%20152h240v164c0%2060-52%20108-120%20150-68-42-120-90-120-150z%22%20fill%3D%22none%22%20stroke%3D%22%23FFD54A%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%224%22/%3E%0A%3Cg%20transform%3D%22translate%2814%200%29%20skewX%28-6%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M165%20200h42v68l52-68h50l-62%2078%2066%20100h-50l-42-68-14%2017v51h-42z%22/%3E%0A%3Cpath%20fill%3D%22url%28%23f%29%22%20d%3D%22M312%20200h90l-10%2036h-48v36h44l-8%2034h-36v38h50v34h-92v-60z%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="width:40px;height:40px;vertical-align:middle"><span class="logo-text brand-name">KHELO ESPORTS BD</span></div>
+<div class="header-right"><button class="theme-btn" data-act="theme"><i class="fas fa-moon"></i></button><div class="balance-pill" data-act="go" data-id="wallet">৳<span id="balance">0</span></div></div></header>
+<main class="app-section active" id="view"></main>
+<nav class="nav" id="nav"></nav>
+<style>
+.pm-back{position:fixed;inset:0;z-index:20000;background:rgba(3,4,10,.78);display:flex;align-items:center;justify-content:center;padding:22px}
+.pm-box{width:min(360px,100%);background:#171A26;color:#F3F4F8;border:1px solid #FF7A00;border-radius:22px;padding:24px;text-align:center;box-shadow:0 0 40px rgba(255,100,0,.3)}
+.pm-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;background:linear-gradient(135deg,#FF9A00,#E0142F)}
+.pm-box p{font-size:15px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.pm-box input{width:100%;margin-top:14px;padding:13px;border-radius:12px;border:1px solid #2B3042;background:#0E1018;color:#fff;font-size:18px;text-align:center}
+.pm-row{display:flex;gap:10px;margin-top:20px}
+.pm-row button{flex:1;padding:13px;border-radius:12px;border:1px solid #2B3042;background:none;color:#F3F4F8;font-weight:700;cursor:pointer}
+.pm-row .pm-ok{border:0;background:linear-gradient(135deg,#FF9A00,#E0142F)}
+.pm-toast{position:fixed;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top,0px));max-width:420px;margin:auto;z-index:20001;display:flex;gap:12px;align-items:center;padding:15px 18px;border-radius:16px;background:#171A26;color:#F3F4F8;border-left:5px solid #12B76A;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:14px}
+.pm-toast i{color:#12B76A;font-size:20px}.pm-toast.err{border-color:#F0364F}.pm-toast.err i{color:#F0364F}
+</style>
+<script>
+function note(msg, type) {
+  document.querySelector('.pm-toast')?.remove();
+  const t = document.createElement('div');
+  t.className = 'pm-toast ' + (type || '');
+  t.setAttribute('role', 'alert');
+  t.innerHTML = `<i class="fas ${type ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span></span>`;
+  t.lastChild.textContent = msg;
+  document.body.append(t);
+  setTimeout(() => t.remove(), type ? 5000 : 2800);
+}
+function dialog(msg, input) {
+  return new Promise(done => {
+    const d = document.createElement('div');
+    d.className = 'pm-back';
+    d.innerHTML = `<div class="pm-box" role="dialog" aria-modal="true"><div class="pm-icon"><i class="fas ${input ? 'fa-pen' : 'fa-question'}"></i></div><p></p>${input ? `<input inputmode="${input}" aria-label="Input">` : ''}<div class="pm-row"><button>Cancel</button><button class="pm-ok">OK</button></div></div>`;
+    d.querySelector('p').textContent = msg;
+    const field = d.querySelector('input'), [no, yes] = d.querySelectorAll('button');
+    const close = v => { d.remove(); done(v); };
+    no.onclick = () => close(input ? null : false);
+    yes.onclick = () => close(input ? field.value : true);
+    if (field) field.onkeydown = e => { if (e.key === 'Enter') yes.click(); };
+    document.body.append(d);
+    (field || no).focus();
+  });
+}
+const ask = msg => dialog(msg);
+const askText = (msg, mode = 'text') => dialog(msg, mode);
+</script>
+<script>
+// kichu phone viewer-e clipboard API thake na
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); if (!ok) throw new Error('Copy hoyni. Nije likhe nin: ' + text); }
+}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// Firebase console > Project settings > Your apps > Web app theke config ekhane boshan.
+// user.html ar admin.html duitatei same config thakte hobe, tahole duitai same database use korbe.
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBqK3v70jm2HAjk6SDcQ2H0dvsBBWSCsWg",
+  authDomain: "khelo-esports-bd-93660.firebaseapp.com",
+  databaseURL: "https://khelo-esports-bd-93660-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "khelo-esports-bd-93660",
+  storageBucket: "khelo-esports-bd-93660.firebasestorage.app",
+  messagingSenderId: "153125897899",
+  appId: "1:153125897899:web:9053f7a7ac20f7c316d9ee"
+};
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const link = v => /^https?:\/\//i.test(v || '') ? esc(v) : '';
+const num = v => Math.max(0, Math.floor(Number(v) || 0));
+const when = t => esc(String(t || '').replace('T', ' '));
+const fmt = ms => ms ? new Date(ms).toLocaleString('en-GB') : '';
+
+if (!FIREBASE_CONFIG.apiKey) {
+  document.body.innerHTML = '<p style="padding:30px;font-size:18px">Ei file-er FIREBASE_CONFIG-e Firebase config boshan. </p>';
+  throw new Error('Firebase config missing');
+}
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.warn);
+const db = firebase.firestore();
+const rows = snap => snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+const ERRORS = {
+  'auth/invalid-credential': 'Email ba password bhul', 'auth/invalid-login-credentials': 'Email ba password bhul', 'auth/wrong-password': 'Email ba password bhul', 'auth/user-not-found': 'Email ba password bhul',
+  'auth/invalid-email': 'Sothik email din', 'auth/missing-password': 'Password din', 'auth/missing-email': 'Email din', 'auth/weak-password': 'Password kompokkhe 6 okkhorer din',
+  'auth/email-already-in-use': 'Ei email diye age-i account ache', 'auth/too-many-requests': 'Onek bar chesta hoyeche, kichukkhon pore abar din', 'auth/network-request-failed': 'Internet connection check korun'
+};
+const fail = e => note(ERRORS[e.code] || e.message, 'err');
+
+// data-act="name" data-id="..." wala sob button ekhan theke chole
+const actions = {};
+let busy = false;
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  e.preventDefault();
+  if (busy) return;
+  busy = true;
+  try { await actions[el.dataset.act](el.dataset.id, el); } catch (err) { fail(err); }
+  busy = false;
+});
+</script>
+<script>
+let registering = false, me = null, profile = null, tab = 'home', cat = null, register = false, subs = [];
+let content = {}, matches = [], joins = [], deposits = [], withdraws = [], rooms = {}, players = {};
+const TABS = { home: ['fa-house', 'Home'], matches: ['fa-trophy', 'Matches'], mine: ['fa-gamepad', 'My Matches'], wallet: ['fa-wallet', 'Wallet'], profile: ['fa-user', 'Profile'] };
+
+const draft = {};
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && $('auth').contains(e.target) && e.target.tagName === 'INPUT') $('submit').click(); });
+document.addEventListener('input', e => { if ($('view').contains(e.target)) draft[e.target.id] = e.target.value; });
+
+let st = 'upcoming', openInfo = null;
+const started = m => m.time && new Date(m.time) <= new Date();
+const stateOf = m => m.status === 'completed' ? 'result' : m.status !== 'open' ? '' : started(m) ? 'ongoing' : 'upcoming';
+const startsIn = m => {
+  const min = Math.ceil((new Date(m.time) - Date.now()) / 60000);
+  return min > 0 ? `Starts in ${min >= 1440 ? Math.floor(min / 1440) + 'd ' : ''}${Math.floor(min % 1440 / 60)}h ${min % 60}m` : '';
+};
+setInterval(() => { if (profile && ['matches', 'mine'].includes(tab)) render(); }, 60000);
+function matchCard(m) {
+  const joined = joins.find(j => j.matchId === m.id);
+  const full = m.joined >= m.slots;
+  const room = rooms[m.id];
+  let button = `<button class="btn" data-act="join" data-id="${esc(m.id)}" ${full ? 'disabled' : ''}>${full ? 'Full' : 'Join ৳' + num(m.fee)}</button>`;
+  if (joined) button = '<button class="btn" disabled>Joined</button>';
+  if (!joined && started(m)) button = '<button class="btn" disabled>Started</button>';
+  if (m.status !== 'open') button = `<button class="btn" disabled>${esc(m.status)}</button>`;
+  return `<div class="match-card"><div class="m-banner"><img src="${LOGO()}" alt=""><span class="chip ${m.status === 'open' ? 'live' : ''}">${esc(m.status)}</span></div><div class="m-title">${esc(m.title)}</div><div class="m-time">${[when(m.time), esc(m.map), esc(m.type)].filter(Boolean).join(' | ')}</div>
+    <div class="m-stats-grid">${[['Entry', m.fee], ['Prize', m.prize], ['Per Kill', m.perKill]].map(([l, v]) => `<div class="m-stat-box"><span class="stat-label">${l}</span><span class="stat-value">৳${num(v)}</span></div>`).join('')}</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, num(m.joined) / (num(m.slots) || 1) * 100)}%"></div></div>
+    <div class="m-status-row"><span>${num(m.joined)}/${num(m.slots)} joined</span><span>${m.status === 'open' && m.time ? startsIn(m) : ''}</span></div>
+    ${link(m.live) ? `<a class="how-to-join-btn" style="display:block" href="${link(m.live)}" target="_blank" rel="noopener">Watch live</a>` : ''}
+    ${joined && m.status === 'open' ? `<div class="card">${room ? `Room ID: <b>${esc(room.roomId)}</b><br>Password: <b>${esc(room.roomPass)}</b><br><button class="btn alt" data-act="copyRoom" data-id="${esc(m.id)}">Copy Room ID</button>` : 'Room ID match-er age ekhane ashbe'}</div>` : ''}
+    ${joined && m.status === 'completed' ? `<div class="card">Kills: ${num(joined.kills)} | Jitechen: <b>৳${num(joined.won)}</b></div>` : ''}
+    <div class="row">${button}<button class="btn alt" data-act="players" data-id="${esc(m.id)}">Players</button><button class="btn alt" data-act="info" data-id="${esc(m.id)}">Details</button></div>
+    ${openInfo === m.id ? `<div class="card" style="white-space:pre-line"><b>Prize details</b>\n${esc(m.prizeList || 'Deya hoyni')}\n\n<b>Rules</b>\n${esc(m.rules || content.rules || 'Deya hoyni')}</div>` : ''}
+    ${players[m.id] ? `<div class="card">${players[m.id].map((p, i) => `${i + 1}. ${esc(p.ign)}${m.status === 'completed' ? ` (৳${num(p.won)})` : ''}`).join('<br>') || 'Keu join koreni'}</div>` : ''}</div>`;
+}
+const list = arr => arr.length ? `<div id="matches-container">${arr.map(matchCard).join('')}</div>` : '<div class="card">Kichu nei</div>';
+const history = (title, arr) => `<div class="section-title">${title}</div>` + (arr.map(x => `<div class="rq"><div class="rq-top"><b class="amt">৳${num(x.amount)}</b><span class="st ${esc(x.status)}">${esc(x.status)}</span></div><small>${esc(x.method)} | ${esc(x.trx || x.number)} | ${fmt(x.createdAt)}</small></div>`).join('') || '<div class="rq">Kichu nei</div>');
+const pic = v => /^(https?:\/\/|data:image\/)/i.test(v || '') ? esc(v) : '';
+setInterval(() => { const el = document.querySelector('.slider'); if (el && el.children.length > 1) el.scrollTo({ left: el.scrollLeft + el.clientWidth >= el.scrollWidth - 5 ? 0 : el.scrollLeft + el.clientWidth, behavior: 'smooth' }); }, 3500);
+const methods = id => `<select class="inp" id="${id}"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>`;
+
+const LOGO = () => document.querySelector('header img').src;
+const head = (icon, text) => `<div class="section-title"><i class="fas ${icon}"></i> ${text}</div>`;
+const VIEWS = {
+  home: () => `<div class="hero"><img src="${LOGO()}" alt=""><div><small>Welcome</small><h2>${esc(profile.name)}</h2><p>Play &bull; Win &bull; Earn</p></div></div>
+    <div class="quick">${[['matches', 'fa-trophy', 'Tournaments'], ['mine', 'fa-gamepad', 'My Matches'], ['wallet', 'fa-wallet', 'Add Money'], ['leaders', 'fa-ranking-star', 'Leaderboard']].map(([id, i, l]) => `<button data-act="go" data-id="${id}"><i class="fas ${i}"></i><span>${l}</span></button>`).join('')}</div>
+    ${content.notice ? `<div class="alert-box">${esc(content.notice)}</div>` : ''}
+    ${(content.banners || []).some(b => pic(b.image)) ? `<div class="slider">${content.banners.filter(b => pic(b.image)).map(b => `<figure><img src="${pic(b.image)}" alt="">${b.title ? `<figcaption>${esc(b.title)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+    ${link(content.howTo) ? `<a class="how-to-join-btn" style="display:block" href="${link(content.howTo)}" target="_blank" rel="noopener">How to join</a>` : ''}
+    ${head('fa-fire', 'Categories')}<div class="cats">${(content.categories || []).map((c, n) => `<button class="cat c${n % 4}" data-act="category" data-id="${esc(c.id)}">${pic(c.image) ? `<img src="${pic(c.image)}" alt="">` : '<i class="fas fa-crosshairs"></i>'}
+    <b>${esc(c.name)}</b><span>${matches.filter(m => m.category === c.id && stateOf(m) === 'upcoming').length} matches</span></button>`).join('')}</div>`,
+  matches: () => `${cat ? '<button class="btn alt" data-act="category" data-id="">Show all</button><br><br>' : ''}<div class="row">${['upcoming', 'ongoing', 'result'].map(k => `<button class="btn ${st === k ? '' : 'alt'}" data-act="status" data-id="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>${list(matches.filter(m => stateOf(m) === st && (!cat || m.category === cat)))}`,
+  leaders: () => head('fa-ranking-star', 'Top Players') + ((content.leaders || []).map((p, i) => `<div class="card"><div class="row"><b>#${i + 1} ${esc(p.ign)}</b><span>${num(p.kills)} kills | ৳${num(p.won)}</span></div></div>`).join('') || '<div class="card">Result ashle ekhane top player dekhabe</div>'),
+  mine: () => list(matches.filter(m => joins.some(j => j.matchId === m.id))),
+  wallet: () => {
+    const dm = draft['d-method'] || 'bKash', wm = draft['w-method'] || 'bKash', number = content[dm.toLowerCase()] || '';
+    const tiles = (id, now) => `<input type="hidden" id="${id}" value="${now}"><div class="tiles">${['bKash', 'Nagad', 'Rocket'].map(k => `<button class="${k} ${k === now ? 'on' : ''}" data-act="pick" data-id="${id}:${k}">${k}</button>`).join('')}</div>`;
+    return `<div class="vault"><img src="${LOGO()}" alt=""><small>Available Balance</small><h1>৳${num(profile.balance)}</h1><span>${esc(profile.name)}</span></div>
+    <div class="rq"><h3>Add Money</h3>${tiles('d-method', dm)}<small>Ei number-e Send Money korun</small><div class="rq-top"><b class="amt">${esc(number || 'Number deya hoyni')}</b>${number ? '<button class="btn alt" data-act="copyNumber">Copy</button>' : ''}</div>
+    <div class="tiles">${[50, 100, 200, 500].map(a => `<button data-act="pick" data-id="d-amount:${a}">৳${a}</button>`).join('')}</div>
+    <input class="inp" id="d-amount" type="number" placeholder="Amount (min ৳${num(content.minDeposit) || 10})"><input class="inp" id="d-trx" placeholder="TrxID"><button class="btn wide" data-act="deposit">Submit Deposit</button></div>
+    <div class="rq"><h3>Withdraw</h3>${tiles('w-method', wm)}<input class="inp" id="w-number" type="tel" placeholder="Apnar ${wm} number"><input class="inp" id="w-amount" type="number" placeholder="Amount (min ৳${num(content.minWithdraw) || 50})"><button class="btn wide" data-act="withdraw">Request Withdraw</button></div>
+    ${history('Deposit History', deposits)}${history('Withdraw History', withdraws)}`;
+  },
+  profile: () => `<div class="who"><img src="${LOGO()}" alt=""><h2>${esc(profile.name)}</h2><p>${esc(profile.phone)}<br>${esc(profile.email)}</p></div>
+    <div class="stats"><div><b>${joins.length}</b><span>Matches</span></div><div><b>${joins.reduce((s, j) => s + num(j.kills), 0)}</b><span>Kills</span></div><div><b>৳${joins.reduce((s, j) => s + num(j.won), 0)}</b><span>Winnings</span></div></div>
+    ${link(content.support) ? `<a class="how-to-join-btn" style="display:block" href="${link(content.support)}" target="_blank" rel="noopener">Support</a>` : ''}
+    ${link(content.telegram) ? `<a class="how-to-join-btn" style="display:block" href="${link(content.telegram)}" target="_blank" rel="noopener">Join our group</a>` : ''}
+    ${content.rules ? `${head('fa-book', 'Rules')}<div class="card" style="white-space:pre-line">${esc(content.rules)}</div>` : ''}
+    <button class="btn alt" data-act="logout">Logout</button>`
+};
+
+function render() {
+  if (!profile) return;
+  $('balance').textContent = num(profile.balance);
+  const focus = document.activeElement?.id;
+  $('view').innerHTML = profile.blocked ? '<div class="card">Apnar account block kora hoyeche.</div><button class="btn" data-act="logout">Logout</button>' : VIEWS[tab]();
+  for (const id in draft) if ($(id)) $(id).value = draft[id];
+  if (focus) $(focus)?.focus();
+  $('nav').innerHTML = Object.entries(TABS).map(([k, [icon, label]]) => `<button class="${k === tab ? 'active' : ''}" data-act="go" data-id="${k}"><i class="fas ${icon}"></i>${label}</button>`).join('');
+}
+
+function watchRooms() {
+  joins.filter(j => !(j.matchId in rooms)).forEach(j => {
+    rooms[j.matchId] = null;
+    subs.push(db.collection('rooms').doc(j.matchId).onSnapshot(s => { rooms[j.matchId] = s.data() || null; render(); }, fail));
+  });
+}
+
+auth.onAuthStateChanged(user => {
+  subs.forEach(stop => stop());
+  subs = []; me = user; profile = null; joins = []; rooms = {}; players = {};
+  Object.keys(draft).forEach(k => delete draft[k]);
+  $('auth').classList.toggle('active', !user);
+  if (!user) { $('view').innerHTML = ''; return; }
+  const mine = name => db.collection(name).where('uid', '==', user.uid);
+  subs.push(
+    db.collection('users').doc(user.uid).onSnapshot(s => { if (s.exists) { profile = s.data(); render(); } else if (!s.metadata.fromCache && !registering) { auth.signOut(); note('Profile nei. "New account" chepe naam o phone diye register korun', 'err'); } }, fail),
+    db.collection('app').doc('content').onSnapshot(s => { content = s.data() || {}; render(); }, fail),
+    db.collection('matches').onSnapshot(s => { matches = rows(s); render(); }, fail),
+    mine('joins').onSnapshot(s => { joins = rows(s); watchRooms(); render(); }, fail),
+    mine('deposits').onSnapshot(s => { deposits = rows(s); render(); }, fail),
+    mine('withdraws').onSnapshot(s => { withdraws = rows(s); render(); }, fail)
+  );
+});
+
+async function signIn() {
+    if (!register) return auth.signInWithEmailAndPassword(val('email'), $('password').value);
+
+    const name = val('name'), phone = val('phone'), email = val('email');
+    if (!name || !/^01\d{9}$/.test(phone)) throw new Error('Name ar thik phone number din');
+    const password = $('password').value;
+    registering = true;
+    try {
+      let cred;
+      try { cred = await auth.createUserWithEmailAndPassword(email, password); }
+      catch (e) {
+        if (e.code !== 'auth/email-already-in-use') throw e;
+        // age account khola hoyeche kintu profile nei, ekhon profile banano hobe
+        cred = await auth.signInWithEmailAndPassword(email, password);
+      }
+      const doc = db.collection('users').doc(cred.user.uid);
+      if (!(await doc.get()).exists) await doc.set({ name, phone, email: cred.user.email, balance: 0, blocked: false, createdAt: Date.now() });
+    } catch (e) {
+      await auth.signOut();
+      throw e;
+    } finally {
+      registering = false;
+    }
+  }
+Object.assign(actions, {
+  pick: id => { const [k, v] = id.split(':'); draft[k] = v; render(); },
+  copyNumber: async () => { await copy(content[val('d-method').toLowerCase()]); note('Number copy hoyeche'); },
+  status: id => { st = id; render(); },
+  info: id => { openInfo = openInfo === id ? null : id; render(); },
+  copyRoom: async id => { await copy(rooms[id].roomId); note('Room ID copy hoyeche'); },
+  
+  mode: () => {
+    register = !register;
+    $('reg-fields').classList.toggle('hidden', !register);
+    $('submit').textContent = register ? 'Register' : 'Login';
+    $('mode').textContent = register ? 'Already have account' : 'New account';
+  },
+  eye: () => { const p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; },
+  submit: async () => {
+    const b = $('submit'), label = b.textContent;
+    b.textContent = 'Opekkha korun...'; b.disabled = true;
+    try { await signIn(); } finally { b.textContent = register ? 'Register' : 'Login'; b.disabled = false; }
+  },
+  reset: async () => {
+    if (!val('email')) throw new Error('Age email likhun');
+    await auth.sendPasswordResetEmail(val('email'));
+    note('Email-e reset link pathano hoyeche');
+  },
+  logout: () => { $('password').value = ''; return auth.signOut(); },
+  go: id => { tab = id; Object.keys(draft).forEach(k => delete draft[k]); render(); },
+  category: id => { cat = id || null; tab = 'matches'; render(); },
+  players: async id => {
+    if (players[id]) delete players[id];
+    else players[id] = rows(await db.collection('joins').where('matchId', '==', id).get());
+    render();
+  },
+  join: async id => {
+    const ign = (await askText('Apnar game-er naam (IGN) din') || '').trim().slice(0, 30);
+    if (!ign) return;
+    const userRef = db.collection('users').doc(me.uid), matchRef = db.collection('matches').doc(id);
+    const joinId = `${id}_${me.uid}`, joinRef = db.collection('joins').doc(joinId);
+    await db.runTransaction(async t => {
+      const u = (await t.get(userRef)).data(), m = (await t.get(matchRef)).data();
+      if (joins.some(j => j.matchId === id)) throw new Error('Already joined');
+      if (!m || m.status !== 'open' || m.joined >= m.slots) throw new Error('Ei match-e ar join kora jabe na');
+      if (u.balance < m.fee) throw new Error('Balance kom, age Add Money korun');
+      t.set(joinRef, { uid: me.uid, matchId: id, ign, fee: m.fee, won: 0, kills: 0, createdAt: Date.now() });
+      t.update(userRef, { balance: u.balance - m.fee, lastTx: joinId, lastType: 'join' });
+      t.update(matchRef, { joined: m.joined + 1 });
+    });
+    note('Join hoyeche');
+  },
+  deposit: async () => {
+    const amount = num(val('d-amount')), trx = val('d-trx').toUpperCase();
+    if (amount < (num(content.minDeposit) || 10)) throw new Error('Amount kom');
+    if (!/^[A-Z0-9]{6,20}$/.test(trx)) throw new Error('Thik TrxID din');
+    try {
+      await db.collection('deposits').doc(trx).set({ uid: me.uid, amount, trx, method: val('d-method'), status: 'pending', createdAt: Date.now() });
+    } catch { throw new Error('Submit hoyni. Ei TrxID age babohar hoye thakte pare.'); }
+    delete draft['d-amount']; delete draft['d-trx']; render();
+    note('Request pathano hoyeche');
+  },
+  withdraw: async () => {
+    const amount = num(val('w-amount')), number = val('w-number'), method = val('w-method');
+    if (amount < (num(content.minWithdraw) || 50)) throw new Error('Amount kom');
+    if (!/^01\d{9,10}$/.test(number)) throw new Error('Thik number din');
+    const userRef = db.collection('users').doc(me.uid), ref = db.collection('withdraws').doc();
+    await db.runTransaction(async t => {
+      const u = (await t.get(userRef)).data();
+      if (u.balance < amount) throw new Error('Balance kom');
+      t.set(ref, { uid: me.uid, amount, number, method, status: 'pending', createdAt: Date.now() });
+      t.update(userRef, { balance: u.balance - amount, lastTx: ref.id, lastType: 'withdraw' });
+    });
+    delete draft['w-amount']; render();
+    note('Request pathano hoyeche');
+  }
+});
+</script>
+</body>
+</html>
